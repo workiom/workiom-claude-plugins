@@ -83,7 +83,9 @@ interface or an edit of one.
 
 The answer is `{ items, hasMore }`: each item has `id`, `name`, `type`
 (`"app"` for a vibe app, `"view"` for a vibe view), `status`, `url` and
-`liveVersion`. Pass `type: "view"` (or `"app"`) to list only one kind. The
+`liveVersion`. **Without a type it lists vibe apps only**; vibe views appear
+only with `type: "view"`. So for a view request, or to find an interface to
+edit whose kind you don't know, call it with `type: "view"` as well. The
 list is paged; when `hasMore` is true the message says which offset to pass
 next, so keep paging before concluding an interface does not exist.
 
@@ -1879,7 +1881,7 @@ validated with in Step 5. After creating a vibe view, confirm it with
 `type: "view"`.
 
 **Updating an interface that already exists** — check with `get_interfaces`
-first:
+first (add `type: "view"` for a vibe view):
 
 ```
 add_interface_version(interfaceId, versionName, files)

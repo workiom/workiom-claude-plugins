@@ -1927,8 +1927,12 @@ user files — a rejected bundle is a bug to fix, not a package to deliver.
 ## Step 8 — Link (custom views only)
 
 A custom view is a list view of the **Interface** type that names its vibe
-view by id. Create it only after Step 7 published the vibe view: a view
-pointing at an interface that doesn't exist yet shows "not found".
+view by id. The vibe view must exist, have been created with `type: "view"`,
+and be one the user can open. It doesn't have to be published to be linked,
+but the view shows nothing until a version is live — so the normal flow is
+still Step 7 first (create_interface publishes by default), then link it. If
+the user asked for a draft (`publish: false`), the view can still be created;
+say it will stay empty until a version is published.
 
 **1. Read the list's views:**
 
@@ -1979,14 +1983,21 @@ create_custom_view(listId, name, interfaceId, accessibility, teamIds?)
 - **the interface is not a view** — it was created as a vibe app, and its
   type can't change. Say so; the fix is a new vibe view under another id
   (Step 7), which needs the user's go-ahead.
-- **not found** — the list or the interface id is wrong, or the interface was
-  deleted. Re-check both against Step 2 and `get_interfaces`.
+- **the interface doesn't exist or can't be opened** (a 403) — the API
+  answers both the same way, on purpose, so the message can't say which.
+  Check the id against `get_interfaces(type: "view")`, which lists only the
+  interfaces the user can open: if it isn't there, the id is wrong, the
+  interface was deleted, or the user needs its owner to grant access.
+- **list not found** — the list id is wrong. Re-check it against Step 2.
 - **the feature is off** — custom views aren't switched on for this
   workspace. Relay it; there is no other route in.
-- **no access** — the user can't add views to this list. Relay it.
+- **no access to the list, or not this kind of view** (also a 403, with its
+  own message) — the user can't open the list, or asked for a workspace or
+  team view in a private app they don't own (only `onlyMe` is allowed
+  there). Relay the message; offer `onlyMe` in the second case.
 
-In every case the vibe view stays published. Tell the user what exists: the
-vibe view's id and that it's live, plus the view name, list and accessibility
+In every case the vibe view stays as it was. Tell the user what exists: the
+vibe view's id and whether it's live, plus the view name, list and accessibility
 that were meant for it, so the view can be added once the cause is sorted
 out. Never retry with other parameters to get around a refusal, and never
 create the interface again.

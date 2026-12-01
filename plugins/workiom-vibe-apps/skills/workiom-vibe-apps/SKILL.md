@@ -1494,7 +1494,7 @@ function scope(css) {
     .replace(/:root\[data-theme="dark"\]/g, '.vibe-root[data-theme="dark"]')
     .replace(/:root/g, ".vibe-root")
     .replace(/html,\s*body/g, ".vibe-root")
-    .replace(/(^|\n)(\s*)body(\s*\{)/g, "$1$2.vibe-root$3")
+    .replace(/(^|\n)(\s*)body(\s*\{)/g, (_, start, indent, brace) => start + indent + ".vibe-root" + brace)
     + "\n.vibe-root { display: block; height: 100%; overflow: auto; }\n";
 }
 

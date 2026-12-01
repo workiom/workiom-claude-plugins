@@ -11,13 +11,13 @@ Usage:
 Exit 0 = valid (zip written if input was a folder). Exit 1 = violations listed.
 
 --type is the interface's type, which is fixed when it is created. A vibe view
-(--type view) must carry the mount contract: index.html, app.js, styles.css and
-mount.js exporting mount() and unmount(), no second .html page, the
+(--type view) must carry the mount contract: index.html, theme.js, app.js,
+styles.css and mount.js exporting mount() and unmount(), no second .html page, the
 --vibe-build marker, and one build number across ?b=, BUILD and --vibe-build.
 A vibe app (--type app) must not have a mount.js.
 
 --json prints the bundle as {"path": "content"} on stdout, ready to hand to the
-create_interface / add_interface_version MCP tools. Nothing is written to disk and no
+create_vibe_app / add_vibe_version MCP tools. Nothing is written to disk and no
 zip is made: the tools take the files themselves, and round-tripping a binary
 through a tool call would cost context for nothing. Diagnostics go to stderr so
 stdout stays parseable.
@@ -203,9 +203,9 @@ def validate_type(entries, kind):
 
     # --- vibe view: the mount contract ---
     errors.extend(missing_build)
-    for required in ("index.html", "app.js", "styles.css", "mount.js"):
+    for required in ("index.html", "theme.js", "app.js", "styles.css", "mount.js"):
         if required not in paths:
-            errors.append(f"{required} missing — a vibe view needs index.html, app.js, styles.css and mount.js")
+            errors.append(f"{required} missing — a vibe view needs index.html, theme.js, app.js, styles.css and mount.js")
     for path in sorted(paths):
         if ext_of(path) == "html" and path != "index.html":
             errors.append(f"[{path}] a vibe view is one document — no .html page other than index.html")

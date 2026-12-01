@@ -1723,8 +1723,8 @@ to the skill, not to your working directory, so a bare
 
 `--type` is the type the interface has (or will be created with) — `app` when
 left out. It decides the structural checks: a vibe view must have
-`index.html`, `app.js`, `styles.css` and `mount.js` (exporting `mount` and
-`unmount`), no other `.html` page, the `--vibe-build` marker, and matching
+`index.html`, `theme.js`, `app.js`, `styles.css` and `mount.js` (exporting
+`mount` and `unmount`), no other `.html` page, the `--vibe-build` marker, and matching
 build numbers; a vibe app must not have a `mount.js`.
 
 - **Exit 0** → the files map is on stdout, ready for Step 7. Diagnostics go to
@@ -1993,10 +1993,16 @@ create_custom_view(listId, name, interfaceId, accessibility, teamIds?)
   against Step 2.
 - **the feature is off** — custom views aren't switched on for this
   workspace. Relay it; there is no other route in.
-- **no access to the list, or not this kind of view** (a "not authorized"
-  message about the list or the view) — the user can't open the list, or asked for a workspace or
-  team view in a private app they don't own (only `onlyMe` is allowed
-  there). Relay the message; offer `onlyMe` in the second case.
+- **no access to the list** (a "not authorized" message about the list) —
+  the user can't open the list. Relay the message.
+- **a workspace or team view in a private app** ("Only the app's owner or a
+  super admin can add workspace or team views to a private app…"; the
+  backend's own text is "Cannot create view with this type of
+  accessibility") — only the app's owner or a super admin can create these
+  there. Relay it and offer `onlyMe`, or asking an owner.
+- **a team view in a public app** ("A public app can't have team views…";
+  backend text "Cannot create team view in public app") — public apps take no
+  team views. Offer `workspace` or `onlyMe`.
 
 In every case the vibe view stays as it was. Tell the user what exists: the
 vibe view's id and whether it's live, plus the view name, list and accessibility

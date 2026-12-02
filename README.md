@@ -14,7 +14,7 @@ Refresh later with `/plugin marketplace update workiom`.
 
 | Plugin | What it does |
 |---|---|
-| [`workiom-vibe-apps`](plugins/workiom-vibe-apps) | Build and publish vibe apps, vibe views and custom views — self-contained pages that run inside a Workiom workspace, on their own or as a view inside a list, and read and write its lists |
+| [`workiom-vibe-apps`](plugins/workiom-vibe-apps) | Build and publish vibe apps — self-contained pages that run inside a Workiom workspace and read and write its lists |
 
 Each bundles its skill **and** the Workiom connector it needs, so one install
 wires up both.

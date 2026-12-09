@@ -1,7 +1,7 @@
 {
   "name": "workiom-vibe-apps",
-  "version": "1.6.0",
-  "description": "Build and publish Workiom vibe apps \u2014 self-contained pages that run inside a Workiom workspace and read and write its lists using the viewer's own session.",
+  "version": "1.7.4",
+  "description": "Build and publish Workiom vibe apps, pages inside a Workiom workspace that read and write its lists with the viewer's own session, and vibe form pages, custom pages for a Workiom form that guests or members fill in through the form's link.",
   "author": {
     "name": "Workiom"
   },
@@ -10,6 +10,8 @@
     "workiom",
     "vibe",
     "no-code",
-    "internal-tools"
+    "internal-tools",
+    "forms",
+    "form-builder"
   ]
 }
